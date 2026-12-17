@@ -168,11 +168,6 @@ export function Footer() {
             <li>
               <Link to="/sitemap">HTML Sitemap</Link>
             </li>
-            <li>
-              <Link to="/admin" style={{ color: "var(--camel)" }}>
-                Admin Panel
-              </Link>
-            </li>
           </ul>
         </div>
       </div>
