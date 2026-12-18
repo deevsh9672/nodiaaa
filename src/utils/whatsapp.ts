@@ -1,7 +1,7 @@
 import { BagItem, Product } from "../types";
 
 export const WHATSAPP_NUMBER = "917340477023";
-export const WHATSAPP_DISPLAY = "+91 89206 08191";
+export const WHATSAPP_DISPLAY = "+91 7340477023";
 export const STORE_EMAIL = "vapeshop2464@gmail.com";
 export const FREE_DELIVERY_THRESHOLD = 3000;
 export const EXPRESS_DELIVERY_FEE = 150;

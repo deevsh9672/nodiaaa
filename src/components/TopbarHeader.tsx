@@ -4,8 +4,15 @@ import { useStore } from "../context/StoreContext";
 import {
   buildGenericWaUrl,
   getProductImageSrc,
+  WHATSAPP_NUMBER,
 } from "../utils/whatsapp";
 import { BagIcon, SearchIcon, WhatsAppIcon } from "./Icons";
+
+const TOP_BAR_TEXT =
+  "DIRECT FROM AUTHORIZED CHANNELS · 100% AUTHENTIC QR VERIFIED    SAME-DAY EXPRESS DELIVERY ACROSS NOIDA    FLAT 10% OFF SITEWIDE    DISCREET SEALED PACKAGING";
+
+const DARK_BAR_TEXT =
+  "FLAT 10% OFF ON ALL DISPOSABLES, POD KITS & NIC SALTS  ·  SERVING SECTOR 18, SECTOR 50, SECTOR 62, SECTOR 76, SECTOR 137 EXPRESSWAY & GREATER NOIDA  ·  18+ ADULTS ONLY";
 
 export function TopbarHeader() {
   const {
@@ -15,7 +22,6 @@ export function TopbarHeader() {
     isMobileMenuOpen,
     openMobileMenu,
     closeMobileMenu,
-    settings,
   } = useStore();
   const location = useLocation();
   const navigate = useNavigate();
@@ -86,7 +92,7 @@ export function TopbarHeader() {
                 className="marquee-item"
                 aria-hidden={i > 0 ? true : undefined}
               >
-                {settings.topMarqueeText}
+                {TOP_BAR_TEXT}
               </span>
             ))}
           </div>
@@ -99,7 +105,7 @@ export function TopbarHeader() {
                 className="marquee-item"
                 aria-hidden={i > 0 ? true : undefined}
               >
-                {settings.darkMarqueeText}
+                {DARK_BAR_TEXT}
               </span>
             ))}
           </div>
@@ -118,8 +124,8 @@ export function TopbarHeader() {
                 V
               </span>
               <span className="logo-wordmark-stack">
-                <span className="logo-text-branding">{settings.storeName}</span>
-                <span className="logo-subline">{settings.storeSubline}</span>
+                <span className="logo-text-branding">Vape Shop Noida</span>
+                <span className="logo-subline">Noida Reserve</span>
               </span>
             </Link>
           </div>
@@ -295,7 +301,7 @@ export function TopbarHeader() {
             </button>
 
             <a
-              href={`https://wa.me/${settings.whatsappNumber}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
               className="header-whatsapp-cta"
               target="_blank"
               rel="noopener noreferrer"
@@ -440,8 +446,7 @@ export function TopbarHeader() {
           <div className="sidebar-footer">
             <a
               href={buildGenericWaUrl(
-                "Hello Vape Shop Noida, I'm looking to order vapes with 10% OFF.",
-                settings.whatsappNumber
+                "Hello Vape Shop Noida, I'm looking to order vapes with 10% OFF."
               )}
               className="btn btn-whatsapp full-width"
               target="_blank"

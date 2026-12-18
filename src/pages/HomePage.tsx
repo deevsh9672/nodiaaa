@@ -169,7 +169,7 @@ const HOME_FAQS: FaqEntry[] = [
 ];
 
 export function HomePage() {
-  const { products, settings } = useStore();
+  const { products } = useStore();
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [sliderPaused, setSliderPaused] = useState(false);
@@ -225,7 +225,7 @@ export function HomePage() {
         name: "Vape Shop Noida",
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/assets/og-vape-shop.webp`,
-        telephone: "+91-89206-08191",
+        telephone: "+91 7340477023",
         email: "vapeshop2464@gmail.com",
         priceRange: "₹500 - ₹25000",
         address: {
@@ -298,8 +298,7 @@ export function HomePage() {
               </a>
               <a
                 href={buildGenericWaUrl(
-                  "Hello Vape Shop Noida, please share live stock and express delivery details.",
-                  settings.whatsappNumber
+                  "Hello Vape Shop Noida, please share live stock and express delivery details."
                 )}
                 className="btn btn-secondary"
                 target="_blank"
@@ -581,8 +580,7 @@ export function HomePage() {
               </div>
               <a
                 href={buildGenericWaUrl(
-                  `Hello Vape Shop Noida, I want same-day delivery in ${activeArea.area}. Please share live stock.`,
-                  settings.whatsappNumber
+                  `Hello Vape Shop Noida, I want same-day delivery in ${activeArea.area}. Please share live stock.`
                 )}
                 className="btn btn-whatsapp area-checker-cta"
                 id="areaCheckerWaBtn"
@@ -1149,8 +1147,7 @@ export function HomePage() {
               <div className="seo-cta-actions">
                 <a
                   href={buildGenericWaUrl(
-                    "Hello Vape Shop Noida, I would like to inquire about express delivery and available stock.",
-                    settings.whatsappNumber
+                    "Hello Vape Shop Noida, I would like to inquire about express delivery and available stock."
                   )}
                   className="btn btn-whatsapp"
                   target="_blank"

@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useStore } from "../context/StoreContext";
+import { STORE_EMAIL, WHATSAPP_DISPLAY } from "../utils/whatsapp";
 import { MapPinIcon } from "./Icons";
 
 const NOIDA_LOCATIONS = [
@@ -37,7 +37,6 @@ const NOIDA_LOCATIONS = [
 ];
 
 export function Footer() {
-  const { settings } = useStore();
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -45,31 +44,32 @@ export function Footer() {
           <Link
             to="/"
             className="logo-link"
-            aria-label={`${settings.storeName} Homepage`}
+            aria-label="Vape Shop Noida Homepage"
             style={{ marginBottom: 20 }}
           >
             <span className="logo-emblem-box" aria-hidden="true">
               V
             </span>
             <span className="logo-wordmark-stack">
-              <span className="logo-text-branding">{settings.storeName}</span>
-              <span className="logo-subline">{settings.storeSubline}</span>
+              <span className="logo-text-branding">Vape Shop Noida</span>
+              <span className="logo-subline">Noida Reserve</span>
             </span>
           </Link>
           <p className="brand-pitch">
-            {settings.storeName} is Noida&apos;s premier curated house for 100%
+            Vape Shop Noida is Noida&apos;s premier curated house for 100%
             original disposable vapes, refillable pod systems, and imported
             nicotine salts with flat 10% off savings across Sector 18, Sector
             50, Sector 62, Sector 76, Sector 137, Noida Expressway, and Greater
             Noida.
           </p>
           <p className="store-info">
-            <strong>Address:</strong> {settings.address}
+            <strong>Address:</strong> Sector 18 Market, Noida, Uttar Pradesh
+            201301 &amp; Sector 62 IT Park, Noida 201309
             <br />
             <strong>WhatsApp order line:</strong>{" "}
-            <span className="live-phone-display">{settings.whatsappDisplay}</span>
+            <span className="live-phone-display">{WHATSAPP_DISPLAY}</span>
             <br />
-            <strong>Email:</strong> {settings.email}
+            <strong>Email:</strong> {STORE_EMAIL}
           </p>
           <div
             className="maps-placeholder"

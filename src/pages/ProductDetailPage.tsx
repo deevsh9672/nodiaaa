@@ -13,7 +13,7 @@ import {
 
 export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { products, addToBag, openBag, showToast, settings } = useStore();
+  const { products, addToBag, openBag, showToast } = useStore();
 
   const product = useMemo(
     () => products.find((p) => p.slug === slug),
@@ -61,10 +61,7 @@ export function ProductDetailPage() {
   }
 
   const totalAmount = product.price * quantity;
-  const remainingForFree = Math.max(
-    0,
-    settings.freeDeliveryThreshold - totalAmount
-  );
+  const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD - totalAmount);
   const categoryLabel = product.category.replace(/-/g, " ");
   const discountPct = product.discountPercentage || product.discountPercent || 10;
   const productUrl = `${SITE_URL}/products/${product.slug}`;
@@ -240,12 +237,7 @@ export function ProductDetailPage() {
                 + Add to Order Bag
               </button>
               <a
-                href={buildProductWaUrl(
-                  product,
-                  selectedFlavor,
-                  quantity,
-                  settings.whatsappNumber
-                )}
+                href={buildProductWaUrl(product, selectedFlavor, quantity)}
                 className="btn btn-whatsapp full-width"
                 target="_blank"
                 rel="noopener noreferrer"

@@ -5,6 +5,8 @@ import {
   buildBagWaUrl,
   buildGenericWaUrl,
   buildProductWaUrl,
+  EXPRESS_DELIVERY_FEE,
+  FREE_DELIVERY_THRESHOLD,
   getProductImageSrc,
   getSavings,
 } from "../utils/whatsapp";
@@ -26,8 +28,6 @@ export function DrawersAndFloating() {
     closeQuickView,
     openMobileMenu,
     toastMessage,
-    settings,
-    recordOrder,
   } = useStore();
 
   const [qvFlavor, setQvFlavor] = useState("");
@@ -55,11 +55,11 @@ export function DrawersAndFloating() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const freeThreshold = settings.freeDeliveryThreshold;
+  const freeThreshold = FREE_DELIVERY_THRESHOLD;
   const deliveryFee =
     bagSubtotal === 0 || bagSubtotal >= freeThreshold
       ? 0
-      : settings.expressDeliveryFee;
+      : EXPRESS_DELIVERY_FEE;
   const remainingForFree = Math.max(0, freeThreshold - bagSubtotal);
   const meterPercent = Math.min(
     100,
@@ -228,12 +228,7 @@ export function DrawersAndFloating() {
                   + Add to Order Bag
                 </button>
                 <a
-                  href={buildProductWaUrl(
-                    quickViewProduct,
-                    qvFlavor,
-                    qvQty,
-                    settings.whatsappNumber
-                  )}
+                  href={buildProductWaUrl(quickViewProduct, qvFlavor, qvQty)}
                   className="btn btn-whatsapp full-width"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -506,41 +501,14 @@ export function DrawersAndFloating() {
               </div>
 
               <a
-                href={buildBagWaUrl(
-                  bag,
-                  {
-                    name: customerName,
-                    area: customerArea,
-                    address: customerAddress,
-                  },
-                  {
-                    waNumber: settings.whatsappNumber,
-                    freeThreshold,
-                    deliveryFee: settings.expressDeliveryFee,
-                  }
-                )}
+                href={buildBagWaUrl(bag, {
+                  name: customerName,
+                  area: customerArea,
+                  address: customerAddress,
+                })}
                 className="btn btn-whatsapp full-width"
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => {
-                  recordOrder({
-                    customerName: customerName.trim() || "WhatsApp Guest",
-                    area: customerArea,
-                    address: customerAddress.trim() || "Shared via WhatsApp",
-                    items: bag.map((i) => ({
-                      productId: i.product.id,
-                      name: i.product.name,
-                      flavor: i.flavor,
-                      quantity: i.quantity,
-                      price: i.product.price,
-                    })),
-                    subtotal: bagSubtotal,
-                    deliveryFee,
-                    total: bagSubtotal + deliveryFee,
-                    status: "Pending WhatsApp",
-                    source: "Order Bag",
-                  });
-                }}
               >
                 <WhatsAppIcon size={16} />
                 Place Order on WhatsApp &rarr;
@@ -589,8 +557,7 @@ export function DrawersAndFloating() {
         </Link>
         <a
           href={buildGenericWaUrl(
-            "Hello Vape Shop Noida, please share live stock and express delivery details.",
-            settings.whatsappNumber
+            "Hello Vape Shop Noida, please share live stock and express delivery details."
           )}
           className="sticky-action-item whatsapp-accent"
           target="_blank"
@@ -642,8 +609,7 @@ export function DrawersAndFloating() {
       <div className="floating-contact-wrap">
         <a
           href={buildGenericWaUrl(
-            "Hello Vape Shop Noida, I'm looking to order vapes with 10% OFF",
-            settings.whatsappNumber
+            "Hello Vape Shop Noida, I'm looking to order vapes with 10% OFF"
           )}
           className="floating-btn floating-btn-pill"
           target="_blank"

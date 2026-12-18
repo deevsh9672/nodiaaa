@@ -2,15 +2,15 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { WhatsAppIcon } from "../components/Icons";
 import { SeoHead, SITE_URL } from "../components/SeoHead";
-import { useStore } from "../context/StoreContext";
+import blogsRaw from "../data/blogs.json";
 import infoPagesRaw from "../data/infoPages.json";
-import { InfoPageData } from "../types";
-import { buildGenericWaUrl } from "../utils/whatsapp";
+import { BlogArticle, InfoPageData } from "../types";
+import { buildGenericWaUrl, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "../utils/whatsapp";
 
 const infoPages = infoPagesRaw as Record<string, InfoPageData>;
+const blogs = blogsRaw as BlogArticle[];
 
 export function InfoPage({ pageKey }: { pageKey: string }) {
-  const { blogs, settings } = useStore();
   const isSitemap = pageKey === "sitemap";
   const page = infoPages[pageKey];
 
@@ -137,8 +137,8 @@ export function InfoPage({ pageKey }: { pageKey: string }) {
 
   const cleanHtml = (page?.bodyHtml || "")
     .replace(/https?:\/\/(www\.)?thevapeshopdelhi\.com/g, "")
-    .replace(/91(8809488390|8708447507|7340477023)/g, settings.whatsappNumber)
-    .replace(/\+91 89206 08191/g, settings.whatsappDisplay);
+    .replace(/91\d{10}/g, WHATSAPP_NUMBER)
+    .replace(/\+91\s*\d{5}\s*\d{5}/g, WHATSAPP_DISPLAY);
   const infoDesc =
     cleanHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 158) ||
     `${page?.title || pageKey} at Vape Shop Noida.`;
@@ -204,10 +204,9 @@ export function InfoPage({ pageKey }: { pageKey: string }) {
           </div>
           <a
             href={buildGenericWaUrl(
-              `Hello ${settings.storeName}, I have a question regarding ${
+              `Hello Vape Shop Noida, I have a question regarding ${
                 page?.title || pageKey
-              }.`,
-              settings.whatsappNumber
+              }.`
             )}
             className="btn btn-whatsapp"
             target="_blank"

@@ -1,10 +1,12 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { SeoHead, SITE_URL } from "../components/SeoHead";
-import { useStore } from "../context/StoreContext";
+import blogsRaw from "../data/blogs.json";
+import { BlogArticle } from "../types";
+
+const blogs = blogsRaw as BlogArticle[];
 
 export function BlogsPage() {
-  const { blogs } = useStore();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);

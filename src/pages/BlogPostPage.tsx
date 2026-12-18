@@ -4,11 +4,15 @@ import { WhatsAppIcon } from "../components/Icons";
 import { ProductCard } from "../components/ProductCard";
 import { SeoHead, SITE_URL } from "../components/SeoHead";
 import { useStore } from "../context/StoreContext";
+import blogsRaw from "../data/blogs.json";
+import { BlogArticle } from "../types";
 import { buildGenericWaUrl } from "../utils/whatsapp";
+
+const blogs = blogsRaw as BlogArticle[];
 
 export function BlogPostPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { products, blogs, showToast } = useStore();
+  const { products, showToast } = useStore();
 
   const article = blogs.find((b) => b.slug === slug);
 
@@ -32,7 +36,7 @@ export function BlogPostPage() {
   const featuredProducts = products.slice(0, 4);
   const cleanHtml = article.bodyHtml
     .replace(/https?:\/\/(www\.)?thevapeshopdelhi\.com/g, "")
-    .replace(/91(8809488390|8708447507)/g, "917340477023");
+    .replace(/91\d{10}/g, "917340477023");
   const articleDesc =
     cleanHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 158) ||
     article.title;

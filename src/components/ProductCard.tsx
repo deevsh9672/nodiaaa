@@ -4,13 +4,14 @@ import { useStore } from "../context/StoreContext";
 import { Product } from "../types";
 import {
   buildProductWaUrl,
+  FREE_DELIVERY_THRESHOLD,
   getProductImageSrc,
   getSavings,
 } from "../utils/whatsapp";
 import { EyeIcon, WhatsAppIcon } from "./Icons";
 
 export function ProductCard({ product }: { product: Product }) {
-  const { addToBag, openQuickView, settings } = useStore();
+  const { addToBag, openQuickView } = useStore();
   const [justAdded, setJustAdded] = useState(false);
 
   const inStock = product.stockStatus !== "Out of Stock";
@@ -38,7 +39,7 @@ export function ProductCard({ product }: { product: Product }) {
         >
           {product.stockStatus || "In Stock"}
         </span>
-        {product.price >= settings.freeDeliveryThreshold && (
+        {product.price >= FREE_DELIVERY_THRESHOLD && (
           <span className="badge-free-ship">Free Delivery</span>
         )}
         <Link
@@ -82,12 +83,7 @@ export function ProductCard({ product }: { product: Product }) {
         </button>
 
         <a
-          href={buildProductWaUrl(
-            product,
-            product.flavor,
-            1,
-            settings.whatsappNumber
-          )}
+          href={buildProductWaUrl(product)}
           className="btn-card-action btn-whatsapp"
           target="_blank"
           rel="noopener noreferrer"
