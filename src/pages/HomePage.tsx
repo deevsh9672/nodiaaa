@@ -1020,6 +1020,36 @@ export function HomePage() {
                     >
                       Noida Extension &rarr;
                     </Link>
+                    <Link
+                      to="/vape-shop-sector-50-noida"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      Sector 50 &amp; 76 &rarr;
+                    </Link>
+                    <Link
+                      to="/vape-shop-indirapuram-vaishali"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      Indirapuram &amp; Vaishali &rarr;
+                    </Link>
+                    <Link
+                      to="/vape-shop-sector-15-noida"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      Sector 15 &amp; Botanical Garden &rarr;
+                    </Link>
                   </div>
                 </div>
               </article>

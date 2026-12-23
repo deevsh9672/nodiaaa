@@ -34,6 +34,7 @@ const NOIDA_LOCATIONS = [
   "Greater Noida",
   "Pari Chowk",
   "Indirapuram",
+  "Vaishali",
 ];
 
 export function Footer() {
@@ -179,12 +180,31 @@ export function Footer() {
         <div className="locations-list">
           {NOIDA_LOCATIONS.map((loc) => {
             const hubMap: Record<string, string> = {
+              "Sector 15": "/vape-shop-sector-15-noida",
+              "Sector 16": "/vape-shop-sector-15-noida",
               "Sector 18": "/vape-shop-sector-18-noida",
+              "Film City": "/vape-shop-sector-18-noida",
+              "Sector 37": "/vape-shop-sector-15-noida",
+              "Sector 44": "/vape-shop-sector-15-noida",
+              "Sector 50": "/vape-shop-sector-50-noida",
+              "Sector 52": "/vape-shop-sector-50-noida",
+              "Sector 61": "/vape-shop-sector-62-noida",
               "Sector 62": "/vape-shop-sector-62-noida",
+              "Sector 63": "/vape-shop-sector-62-noida",
+              "Sector 75": "/vape-shop-sector-50-noida",
+              "Sector 76": "/vape-shop-sector-50-noida",
+              "Sector 78": "/vape-shop-sector-50-noida",
+              "Sector 135": "/vape-shop-noida-expressway",
+              "Sector 137": "/vape-shop-noida-expressway",
+              "Sector 142": "/vape-shop-noida-expressway",
+              "Sector 150": "/vape-shop-noida-expressway",
               "Noida Expressway": "/vape-shop-noida-expressway",
               "Noida Extension": "/vape-shop-noida-extension",
               "Greater Noida": "/vape-shop-greater-noida",
+              "Pari Chowk": "/vape-shop-greater-noida",
               "Gaur City": "/vape-shop-noida-extension",
+              Indirapuram: "/vape-shop-indirapuram-vaishali",
+              Vaishali: "/vape-shop-indirapuram-vaishali",
             };
             const target = hubMap[loc];
             return target ? (

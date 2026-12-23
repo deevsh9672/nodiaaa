@@ -5,17 +5,19 @@ import { WhatsAppIcon } from "../components/Icons";
 import { SeoHead, SITE_URL } from "../components/SeoHead";
 import { buildGenericWaUrl, WHATSAPP_DISPLAY } from "../utils/whatsapp";
 
-const DELIVERY_CORRIDORS = [
-  "Sector 18",
-  "Sector 62",
-  "Sector 50",
-  "Sector 137",
-  "Sector 76",
-  "Greater Noida",
-  "Noida Expressway",
-  "Indirapuram",
-  "Vaishali",
-];
+const CORRIDOR_HUBS: Record<string, string> = {
+  "Sector 18": "/vape-shop-sector-18-noida",
+  "Sector 62": "/vape-shop-sector-62-noida",
+  "Sector 50": "/vape-shop-sector-50-noida",
+  "Sector 137": "/vape-shop-noida-expressway",
+  "Sector 76": "/vape-shop-sector-50-noida",
+  "Greater Noida": "/vape-shop-greater-noida",
+  "Noida Expressway": "/vape-shop-noida-expressway",
+  Indirapuram: "/vape-shop-indirapuram-vaishali",
+  Vaishali: "/vape-shop-indirapuram-vaishali",
+};
+
+const DELIVERY_CORRIDORS = Object.keys(CORRIDOR_HUBS);
 
 const ABOUT_FAQS: FaqEntry[] = [
   {
@@ -314,7 +316,7 @@ export function AboutUsPage() {
               {DELIVERY_CORRIDORS.map((loc) => (
                 <Link
                   key={loc}
-                  to={`/shop?location=${encodeURIComponent(loc)}`}
+                  to={CORRIDOR_HUBS[loc]}
                   className="seo-tag"
                   style={{ transition: "var(--transition)" }}
                 >

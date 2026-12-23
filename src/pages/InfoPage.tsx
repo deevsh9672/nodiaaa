@@ -151,6 +151,21 @@ export function InfoPage({ pageKey }: { pageKey: string }) {
                   Vape Shop Noida Expressway (Sec 137 &amp; 142)
                 </Link>
               </li>
+              <li>
+                <Link to="/vape-shop-sector-50-noida">
+                  Vape Shop Sector 50 &amp; Sector 76 Noida
+                </Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-indirapuram-vaishali">
+                  Vape Shop Indirapuram &amp; Vaishali
+                </Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-sector-15-noida">
+                  Vape Shop Sector 15, 16 &amp; Botanical Garden
+                </Link>
+              </li>
             </ul>
           </div>
 
