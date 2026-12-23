@@ -91,6 +91,7 @@ export function SeoHead({
     upsertMeta("property", "og:type", ogType);
     upsertMeta("property", "og:url", canonicalUrl);
     upsertMeta("property", "og:image", resolvedOgImage);
+    upsertMeta("property", "og:image:alt", title);
     upsertMeta("property", "og:locale", "en_IN");
     upsertMeta("property", "og:site_name", SITE_NAME);
 
@@ -99,6 +100,7 @@ export function SeoHead({
     upsertMeta("name", "twitter:title", title);
     upsertMeta("name", "twitter:description", description);
     upsertMeta("name", "twitter:image", resolvedOgImage);
+    upsertMeta("name", "twitter:image:alt", title);
 
     // Replace dynamic JSON-LD schemas for the active route
     document.head

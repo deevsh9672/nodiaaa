@@ -223,6 +223,11 @@ export function HomePage() {
         "@context": "https://schema.org",
         "@type": "Store",
         name: "Vape Shop Noida",
+        alternateName: [
+          "Vape Store Noida",
+          "Vape Store in Noida",
+          "Vape Shop Noida Near Me",
+        ],
         url: `${SITE_URL}/`,
         image: `${SITE_URL}/assets/og-vape-shop.webp`,
         telephone: "+91 7340477023",
@@ -235,6 +240,11 @@ export function HomePage() {
           addressRegion: "UP",
           postalCode: "201301",
           addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 28.57,
+          longitude: 77.326,
         },
         areaServed: [
           "Noida",
@@ -264,8 +274,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Vape Shop Noida | Same-Day Express Delivery | Flat 10% OFF"
-        description="Buy 100% authentic disposable vapes, IGET, Elf Bar, pod kits & nic salts at Vape Shop Noida. Same-day delivery across Noida & Greater Noida. Flat 10% OFF."
+        title="Vape Shop Noida | Vape Store in Noida Near Me – Same-Day Delivery"
+        description="Best vape shop Noida & vape store near me. Order 100% authentic Elf Bar, IGET & pod kits at our vape store in Noida with same-day delivery & flat 10% OFF."
         canonicalPath="/"
         schemas={homeSchemas}
       />
@@ -891,10 +901,14 @@ export function HomePage() {
                 </div>
                 <div className="seo-card-body">
                   <p className="seo-p">
-                    Searching for a trusted <em>&quot;vape shop Noida&quot;</em>,{" "}
-                    <em>&quot;vape store Sector 18&quot;</em>, or{" "}
-                    <em>&quot;vape delivery near me&quot;</em>? Our dedicated
-                    rider corridors deliver sealed orders same day across Noida.
+                    Looking for a trusted <em>&quot;vape shop Noida&quot;</em>,{" "}
+                    <em>&quot;vape store in Noida&quot;</em>,{" "}
+                    <em>&quot;vape store Noida&quot;</em>, or a fast{" "}
+                    <em>&quot;vape shop near me&quot;</em> /{" "}
+                    <em>&quot;vape store near me&quot;</em>? As the top-rated{" "}
+                    <strong>vape shop Noida near me</strong>, our dedicated
+                    rider corridors deliver sealed orders same day across every
+                    Noida sector.
                   </p>
 
                   <div className="seo-loc-group">
@@ -966,6 +980,47 @@ export function HomePage() {
                       ))}
                     </div>
                   </div>
+                  <div
+                    style={{
+                      marginTop: 14,
+                      paddingTop: 14,
+                      borderTop: "1px solid var(--border-dark)",
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "10px 18px",
+                    }}
+                  >
+                    <Link
+                      to="/vape-shop-noida"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      Vape Shop Noida Hub &rarr;
+                    </Link>
+                    <Link
+                      to="/vape-shop-greater-noida"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      Vape Shop Greater Noida &rarr;
+                    </Link>
+                    <Link
+                      to="/vape-shop-noida-extension"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                        fontSize: "0.84rem",
+                      }}
+                    >
+                      Noida Extension &rarr;
+                    </Link>
+                  </div>
                 </div>
               </article>
 
@@ -985,7 +1040,16 @@ export function HomePage() {
                   <p className="seo-p">
                     At <strong>Vape Shop Noida</strong>, every unit comes
                     directly through authorized brand channels—eliminating
-                    grey-market clones and protecting flavor integrity.
+                    grey-market clones and protecting flavor integrity.{" "}
+                    <Link
+                      to="/about-us"
+                      style={{
+                        color: "var(--camel)",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      Read our E-E-A-T &amp; quality guarantee &rarr;
+                    </Link>
                   </p>
                   <div className="seo-feature-list">
                     <div className="seo-feature-item">

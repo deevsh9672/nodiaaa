@@ -177,16 +177,31 @@ export function Footer() {
           Express Dispatch Locations Across Noida
         </div>
         <div className="locations-list">
-          {NOIDA_LOCATIONS.map((loc) => (
-            <Link
-              key={loc}
-              to={`/shop?location=${encodeURIComponent(loc)}`}
-              className="loc-link"
-              rel="nofollow"
-            >
-              {loc}
-            </Link>
-          ))}
+          {NOIDA_LOCATIONS.map((loc) => {
+            const hubMap: Record<string, string> = {
+              "Sector 18": "/vape-shop-sector-18-noida",
+              "Sector 62": "/vape-shop-sector-62-noida",
+              "Noida Expressway": "/vape-shop-noida-expressway",
+              "Noida Extension": "/vape-shop-noida-extension",
+              "Greater Noida": "/vape-shop-greater-noida",
+              "Gaur City": "/vape-shop-noida-extension",
+            };
+            const target = hubMap[loc];
+            return target ? (
+              <Link key={loc} to={target} className="loc-link">
+                {loc}
+              </Link>
+            ) : (
+              <Link
+                key={loc}
+                to={`/shop?location=${encodeURIComponent(loc)}`}
+                className="loc-link"
+                rel="nofollow"
+              >
+                {loc}
+              </Link>
+            );
+          })}
         </div>
       </div>
 

@@ -121,6 +121,40 @@ export function InfoPage({ pageKey }: { pageKey: string }) {
           </div>
 
           <div className="sitemap-col" style={{ marginTop: 24 }}>
+            <h2>Local Noida &amp; Greater Noida Hubs</h2>
+            <ul>
+              <li>
+                <Link to="/vape-shop-noida">Vape Shop Noida &amp; Near Me</Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-greater-noida">
+                  Vape Shop Greater Noida
+                </Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-noida-extension">
+                  Vape Shop Noida Extension &amp; Gaur City
+                </Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-sector-18-noida">
+                  Vape Shop Sector 18 Noida
+                </Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-sector-62-noida">
+                  Vape Shop Sector 62 Noida &amp; Indirapuram
+                </Link>
+              </li>
+              <li>
+                <Link to="/vape-shop-noida-expressway">
+                  Vape Shop Noida Expressway (Sec 137 &amp; 142)
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="sitemap-col" style={{ marginTop: 24 }}>
             <h2>The Journal &amp; Guides</h2>
             <ul>
               {blogs.map((b) => (

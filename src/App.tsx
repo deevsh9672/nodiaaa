@@ -4,12 +4,17 @@ import { DrawersAndFloating } from "./components/DrawersAndFloating";
 import { Footer } from "./components/Footer";
 import { TopbarHeader } from "./components/TopbarHeader";
 import { StoreProvider } from "./context/StoreContext";
+import locationsSeoRaw from "./data/locationsSeo.json";
+import { AboutUsPage } from "./pages/AboutUsPage";
 import { BlogPostPage } from "./pages/BlogPostPage";
 import { BlogsPage } from "./pages/BlogsPage";
 import { HomePage } from "./pages/HomePage";
 import { InfoPage } from "./pages/InfoPage";
+import { LocationLandingPage } from "./pages/LocationLandingPage";
 import { ProductDetailPage } from "./pages/ProductDetailPage";
 import { ShopPage } from "./pages/ShopPage";
+
+const locationSlugs = (locationsSeoRaw as { slug: string }[]).map((l) => l.slug);
 
 export function App() {
   return (
@@ -25,10 +30,15 @@ export function App() {
             <Route path="/blogs" element={<BlogsPage />} />
             <Route path="/blogs/:slug" element={<BlogPostPage />} />
 
-            <Route
-              path="/about-us"
-              element={<InfoPage pageKey="about-us" />}
-            />
+            {locationSlugs.map((slug) => (
+              <Route
+                key={slug}
+                path={`/${slug}`}
+                element={<LocationLandingPage slug={slug} />}
+              />
+            ))}
+
+            <Route path="/about-us" element={<AboutUsPage />} />
             <Route path="/contact" element={<InfoPage pageKey="contact" />} />
             <Route
               path="/shipping-policy"

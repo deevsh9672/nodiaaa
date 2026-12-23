@@ -14,10 +14,18 @@ const products = JSON.parse(
 const blogs = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src/data/blogs.json"), "utf8")
 );
+const locationsSeo = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "src/data/locationsSeo.json"), "utf8")
+);
 
 const staticRoutes = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/shop", changefreq: "daily", priority: "0.95" },
+  ...locationsSeo.map((l) => ({
+    path: `/${l.slug}`,
+    changefreq: "weekly",
+    priority: "0.95",
+  })),
   { path: "/collections/disposable-vape", changefreq: "weekly", priority: "0.90" },
   { path: "/collections/pod-kits", changefreq: "weekly", priority: "0.90" },
   { path: "/collections/nic-salt", changefreq: "weekly", priority: "0.90" },
@@ -28,7 +36,7 @@ const staticRoutes = [
   { path: "/collections/nasty", changefreq: "weekly", priority: "0.85" },
   { path: "/collections/rechargeable-vape", changefreq: "weekly", priority: "0.85" },
   { path: "/blogs", changefreq: "weekly", priority: "0.85" },
-  { path: "/about-us", changefreq: "monthly", priority: "0.60" },
+  { path: "/about-us", changefreq: "weekly", priority: "0.80" },
   { path: "/contact", changefreq: "monthly", priority: "0.60" },
   { path: "/shipping-policy", changefreq: "monthly", priority: "0.50" },
   { path: "/refund-policy", changefreq: "monthly", priority: "0.50" },
