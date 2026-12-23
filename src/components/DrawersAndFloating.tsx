@@ -335,6 +335,7 @@ export function DrawersAndFloating() {
                     <img
                       src={getProductImageSrc(item.product.image)}
                       alt={item.product.name}
+                      loading="lazy"
                       width={56}
                       height={56}
                       className="bag-item-thumb"
@@ -402,6 +403,7 @@ export function DrawersAndFloating() {
                     <img
                       src={getProductImageSrc(u.image)}
                       alt={u.name}
+                      loading="lazy"
                       width={42}
                       height={42}
                       className="bag-upsell-thumb"

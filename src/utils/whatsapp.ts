@@ -21,10 +21,7 @@ export function buildProductWaUrl(
 ): string {
   const chosenFlavor = flavor || product.flavor || "Standard";
   const total = product.price * qty;
-  const origin =
-    typeof window !== "undefined"
-      ? window.location.origin
-      : "https://vapeshopnoidaa.in";
+  const origin = "https://vapeshopnoidaa.in";
   const lines = [
     "Hello,",
     "I want to order",

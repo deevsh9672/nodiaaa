@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { BagItem, Product } from "../types";
 
 interface StoreContextValue {
@@ -27,17 +27,17 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 const BAG_STORAGE_KEY = "vsd_order_bag_v1";
 
-export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [bag, setBag] = useState<BagItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(BAG_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
+export function StoreProvider({
+  children,
+  initialProducts,
+}: {
+  children: React.ReactNode;
+  initialProducts?: Product[];
+}) {
+  const [products, setProducts] = useState<Product[]>(initialProducts ?? []);
+  const [loading, setLoading] = useState(!initialProducts);
+  const [bag, setBag] = useState<BagItem[]>([]);
+  const bagHydratedRef = useRef(false);
   const [isBagOpen, setIsBagOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -51,6 +51,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem("vsd_admin_blogs_v1");
     } catch {
       // ignore
+    }
+
+    if (initialProducts && initialProducts.length > 0) {
+      return;
     }
 
     let active = true;
@@ -68,9 +72,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialProducts]);
 
   useEffect(() => {
+    if (!bagHydratedRef.current) {
+      bagHydratedRef.current = true;
+      try {
+        const saved = localStorage.getItem(BAG_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved) as BagItem[];
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setBag(parsed);
+          }
+        }
+      } catch {
+        // ignore storage read errors
+      }
+      return;
+    }
     try {
       localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(bag));
     } catch {

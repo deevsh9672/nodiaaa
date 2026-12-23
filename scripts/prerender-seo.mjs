@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
+const ssrDir = path.join(rootDir, "dist-server");
 
 const SITE_URL = "https://vapeshopnoidaa.in";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-vape-shop.webp`;
@@ -26,6 +27,11 @@ const locationsSeo = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src/data/locationsSeo.json"), "utf8")
 );
 
+const ssrEntry = await import(
+  pathToFileURL(path.join(ssrDir, "entry-server.js")).href
+);
+const renderSsr = ssrEntry.render;
+
 function escapeAttr(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -41,6 +47,14 @@ function stripTags(html) {
     .trim();
 }
 
+function replaceMetaTag(html, attrName, attrVal, content) {
+  const re = new RegExp(`<meta\\b[^>]*\\b${attrName}="${attrVal}"[^>]*>`, "i");
+  return html.replace(
+    re,
+    () => `<meta ${attrName}="${attrVal}" content="${content}" />`
+  );
+}
+
 function renderRouteHtml({
   routePath,
   title,
@@ -54,57 +68,30 @@ function renderRouteHtml({
   const safeTitle = escapeAttr(title);
   const safeDesc = escapeAttr(description.slice(0, 160));
   const safeOgImage = escapeAttr(ogImage);
+  const ssrMarkup = renderSsr(cleanRoute, products).replace(
+    /<link\s+rel="preload"[^>]*\/>/g,
+    ""
+  );
 
   let html = baseHtml
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+    .replace(`<div id="root"></div>`, () => `<div id="root">${ssrMarkup}</div>`)
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${safeTitle}</title>`)
     .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
-      `<meta name="description" content="${safeDesc}" />`
-    )
-    .replace(
-      /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
-      `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/,
-      `<meta property="og:type" content="${escapeAttr(ogType)}" />`
-    )
-    .replace(
-      /<meta[\s\S]*?property="og:title"[\s\S]*?content="[^"]*"[\s\S]*?\/?>/,
-      `<meta property="og:title" content="${safeTitle}" />`
-    )
-    .replace(
-      /<meta[\s\S]*?property="og:description"[\s\S]*?content="[^"]*"[\s\S]*?\/?>/,
-      `<meta property="og:description" content="${safeDesc}" />`
-    )
-    .replace(
-      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
-      `<meta property="og:url" content="${escapeAttr(canonicalUrl)}" />`
-    )
-    .replace(
-      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
-      `<meta property="og:image" content="${safeOgImage}" />`
-    )
-    .replace(
-      /<meta[\s\S]*?property="og:image:alt"[\s\S]*?content="[^"]*"[\s\S]*?\/?>/,
-      `<meta property="og:image:alt" content="${safeTitle}" />`
-    )
-    .replace(
-      /<meta[\s\S]*?name="twitter:title"[\s\S]*?content="[^"]*"[\s\S]*?\/?>/,
-      `<meta name="twitter:title" content="${safeTitle}" />`
-    )
-    .replace(
-      /<meta[\s\S]*?name="twitter:description"[\s\S]*?content="[^"]*"[\s\S]*?\/?>/,
-      `<meta name="twitter:description" content="${safeDesc}" />`
-    )
-    .replace(
-      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
-      `<meta name="twitter:image" content="${safeOgImage}" />`
-    )
-    .replace(
-      /<meta[\s\S]*?name="twitter:image:alt"[\s\S]*?content="[^"]*"[\s\S]*?\/?>/,
-      `<meta name="twitter:image:alt" content="${safeTitle}" />`
+      /<link\b[^>]*\brel="canonical"[^>]*>/i,
+      () => `<link rel="canonical" href="${escapeAttr(canonicalUrl)}" />`
     );
+
+  html = replaceMetaTag(html, "name", "description", safeDesc);
+  html = replaceMetaTag(html, "property", "og:type", escapeAttr(ogType));
+  html = replaceMetaTag(html, "property", "og:title", safeTitle);
+  html = replaceMetaTag(html, "property", "og:description", safeDesc);
+  html = replaceMetaTag(html, "property", "og:url", escapeAttr(canonicalUrl));
+  html = replaceMetaTag(html, "property", "og:image", safeOgImage);
+  html = replaceMetaTag(html, "property", "og:image:alt", safeTitle);
+  html = replaceMetaTag(html, "name", "twitter:title", safeTitle);
+  html = replaceMetaTag(html, "name", "twitter:description", safeDesc);
+  html = replaceMetaTag(html, "name", "twitter:image", safeOgImage);
+  html = replaceMetaTag(html, "name", "twitter:image:alt", safeTitle);
 
   if (extraSchema) {
     const schemaScript = `<script type="application/ld+json">${JSON.stringify(
@@ -113,12 +100,25 @@ function renderRouteHtml({
     html = html.replace("</head>", `  ${schemaScript}\n  </head>`);
   }
 
-  const outDir = path.join(distDir, cleanRoute.slice(1));
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+  if (cleanRoute === "/") {
+    fs.writeFileSync(path.join(distDir, "index.html"), html, "utf8");
+  } else {
+    const outFile = path.join(distDir, `${cleanRoute.slice(1)}.html`);
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    fs.writeFileSync(outFile, html, "utf8");
+  }
 }
 
 let count = 0;
+
+// 0. Homepage (/)
+renderRouteHtml({
+  routePath: "/",
+  title: "Vape Shop Noida | Vape Store in Noida Near Me – Same-Day Delivery",
+  description:
+    "Best vape shop Noida & vape store near me. Order 100% authentic Elf Bar, IGET & pod kits at our vape store in Noida with same-day delivery & flat 10% OFF.",
+});
+count++;
 
 // 1. Shop & Collections
 for (const [key, meta] of Object.entries(collectionsMeta)) {
@@ -246,4 +246,5 @@ for (const p of products) {
   count++;
 }
 
-console.log(`Pre-rendered ${count} static SEO HTML routes into dist/`);
+fs.rmSync(ssrDir, { recursive: true, force: true });
+console.log(`Pre-rendered ${count} full SSR SEO HTML routes into dist/`);
