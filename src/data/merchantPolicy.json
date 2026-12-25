@@ -1,0 +1,32 @@
+{
+  "freeShippingThreshold": 3000,
+  "standardShippingFee": 150,
+  "currency": "INR",
+  "country": "IN",
+  "returnPolicyUrl": "https://vapeshopnoidaa.in/refund-policy",
+  "shippingPartner": "In-House Noida Express Riders & Shiprocket Courier Network",
+  "hasMerchantReturnPolicy": {
+    "@type": "MerchantReturnPolicy",
+    "applicableCountry": "IN",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 1,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "returnFees": "https://schema.org/FreeReturn",
+    "merchantReturnLink": "https://vapeshopnoidaa.in/refund-policy"
+  },
+  "deliveryTime": {
+    "@type": "ShippingDeliveryTime",
+    "handlingTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 0,
+      "maxValue": 1,
+      "unitCode": "DAY"
+    },
+    "transitTime": {
+      "@type": "QuantitativeValue",
+      "minValue": 0,
+      "maxValue": 2,
+      "unitCode": "DAY"
+    }
+  }
+}

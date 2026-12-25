@@ -26,6 +26,9 @@ const infoPages = JSON.parse(
 const locationsSeo = JSON.parse(
   fs.readFileSync(path.join(rootDir, "src/data/locationsSeo.json"), "utf8")
 );
+const merchantPolicy = JSON.parse(
+  fs.readFileSync(path.join(rootDir, "src/data/merchantPolicy.json"), "utf8")
+);
 
 const ssrEntry = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
@@ -94,10 +97,10 @@ function renderRouteHtml({
   html = replaceMetaTag(html, "name", "twitter:image:alt", safeTitle);
 
   if (extraSchema) {
-    const schemaScript = `<script type="application/ld+json">${JSON.stringify(
+    const schemaScript = `<script type="application/ld+json" data-seo-schema="dynamic">${JSON.stringify(
       extraSchema
     )}</script>`;
-    html = html.replace("</head>", `  ${schemaScript}\n  </head>`);
+    html = html.replace("</head>", () => `  ${schemaScript}\n  </head>`);
   }
 
   if (cleanRoute === "/") {
@@ -234,12 +237,30 @@ for (const p of products) {
       offers: {
         "@type": "Offer",
         url: `${SITE_URL}/products/${p.slug}`,
-        priceCurrency: "INR",
+        priceCurrency: merchantPolicy.currency,
         price: p.price,
         availability:
           p.stockStatus === "Out of Stock"
             ? "https://schema.org/OutOfStock"
             : "https://schema.org/InStock",
+        seller: { "@type": "Organization", name: "Vape Shop Noida" },
+        hasMerchantReturnPolicy: merchantPolicy.hasMerchantReturnPolicy,
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value:
+              p.price >= merchantPolicy.freeShippingThreshold
+                ? 0
+                : merchantPolicy.standardShippingFee,
+            currency: merchantPolicy.currency,
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: merchantPolicy.country,
+          },
+          deliveryTime: merchantPolicy.deliveryTime,
+        },
       },
     },
   });

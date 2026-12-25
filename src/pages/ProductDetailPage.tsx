@@ -5,6 +5,7 @@ import { WhatsAppIcon } from "../components/Icons";
 import { ProductCard } from "../components/ProductCard";
 import { SeoHead, SITE_URL } from "../components/SeoHead";
 import { useStore } from "../context/StoreContext";
+import merchantPolicy from "../data/merchantPolicy.json";
 import {
   buildProductWaUrl,
   FREE_DELIVERY_THRESHOLD,
@@ -79,13 +80,30 @@ export function ProductDetailPage() {
       offers: {
         "@type": "Offer",
         url: productUrl,
-        priceCurrency: "INR",
+        priceCurrency: merchantPolicy.currency,
         price: product.price,
         availability:
           product.stockStatus === "Out of Stock"
             ? "https://schema.org/OutOfStock"
             : "https://schema.org/InStock",
         seller: { "@type": "Organization", name: "Vape Shop Noida" },
+        hasMerchantReturnPolicy: merchantPolicy.hasMerchantReturnPolicy,
+        shippingDetails: {
+          "@type": "OfferShippingDetails",
+          shippingRate: {
+            "@type": "MonetaryAmount",
+            value:
+              product.price >= merchantPolicy.freeShippingThreshold
+                ? 0
+                : merchantPolicy.standardShippingFee,
+            currency: merchantPolicy.currency,
+          },
+          shippingDestination: {
+            "@type": "DefinedRegion",
+            addressCountry: merchantPolicy.country,
+          },
+          deliveryTime: merchantPolicy.deliveryTime,
+        },
       },
     },
   ];
