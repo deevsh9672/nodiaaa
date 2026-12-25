@@ -274,8 +274,8 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title="Vape Shop Noida | Vape Store in Noida Near Me – Same-Day Delivery"
-        description="Best vape shop Noida & vape store near me. Order 100% authentic Elf Bar, IGET & pod kits at our vape store in Noida with same-day delivery & flat 10% OFF."
+        title="Vape Shop Noida & Vape Shop Greater Noida | Vape Store Near Me"
+        description="Best vape shop Noida, vape shop Greater Noida & vape store near me. Order 100% authentic Elf Bar, IGET & pod kits with same-day delivery & flat 10% OFF."
         canonicalPath="/"
         schemas={homeSchemas}
       />

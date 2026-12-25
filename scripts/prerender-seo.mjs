@@ -114,9 +114,9 @@ let count = 0;
 // 0. Homepage (/)
 renderRouteHtml({
   routePath: "/",
-  title: "Vape Shop Noida | Vape Store in Noida Near Me – Same-Day Delivery",
+  title: "Vape Shop Noida & Vape Shop Greater Noida | Vape Store Near Me",
   description:
-    "Best vape shop Noida & vape store near me. Order 100% authentic Elf Bar, IGET & pod kits at our vape store in Noida with same-day delivery & flat 10% OFF.",
+    "Best vape shop Noida, vape shop Greater Noida & vape store near me. Order 100% authentic Elf Bar, IGET & pod kits with same-day delivery & flat 10% OFF.",
 });
 count++;
 
