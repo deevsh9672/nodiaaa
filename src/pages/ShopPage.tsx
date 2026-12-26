@@ -169,10 +169,14 @@ export function ShopPage() {
     return list;
   }, [meta.h1, meta.faqCards, plainDesc, canonicalPath]);
 
+  const pageTitle = meta.h1.toLowerCase().includes("vape shop noida")
+    ? meta.h1
+    : `${meta.h1} | Vape Shop Noida`;
+
   return (
     <div className="container" style={{ paddingBottom: 72 }}>
       <SeoHead
-        title={`${meta.h1} | Vape Shop Noida`}
+        title={pageTitle}
         description={plainDesc}
         canonicalPath={canonicalPath}
         robots={queryParam || locationParam ? "noindex, follow" : "index, follow"}

@@ -126,10 +126,13 @@ count++;
 // 1. Shop & Collections
 for (const [key, meta] of Object.entries(collectionsMeta)) {
   const routePath = key === "shop" ? "/shop" : `/collections/${key}`;
-  const desc = stripTags(meta.descHtml) || `${meta.h1} at Vape Shop Noidaa.`;
+  const desc = stripTags(meta.descHtml) || `${meta.h1} at Vape Shop Noida.`;
+  const title = meta.h1.toLowerCase().includes("vape shop noida")
+    ? meta.h1
+    : `${meta.h1} | Vape Shop Noida`;
   renderRouteHtml({
     routePath,
-    title: `${meta.h1} | Vape Shop Noida`,
+    title,
     description: desc,
     extraSchema: {
       "@context": "https://schema.org",

@@ -5,9 +5,22 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.vapeshopnoidaa.in"
+        }
+      ],
+      "destination": "https://vapeshopnoidaa.in/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|favicon\\.ico|site\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ],
